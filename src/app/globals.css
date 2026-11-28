@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-night: #070b14;
+  --color-deep: #0b1020;
+  --color-panel: #0e1526;
+  --color-panel2: #141d33;
+  --color-line: #22304a;
+  --color-brand: #f59e0b;
+  --color-ember: #f97316;
+  --color-rosea: #e11d48;
+  --color-viol: #a78bfa;
+  --color-cyana: #22d3ee;
+  --color-mint: #34d399;
+  --color-mut: #8b96ab;
+  --color-snow: #e8edf6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-night);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(245, 158, 11, 0.35);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2b3a58 transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-[#1a1205] font-bold;
+    background-image: linear-gradient(120deg, #fbbf24, #f97316 55%, #f43f5e);
+    box-shadow: 0 8px 28px -8px rgba(249, 115, 22, 0.55);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -8px rgba(249, 115, 22, 0.7);
+    filter: brightness(1.06);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border border-line bg-white/[0.03] text-snow hover:bg-white/[0.07] hover:border-[#33456b];
+  }
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-brand/15 text-brand hover:bg-brand/25 border border-brand/25;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-rosea/15 text-rose-300 border border-rosea/30 hover:bg-rosea/25;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-panel/90 backdrop-blur;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:border-[#3a4d75] hover:shadow-[0_18px_44px_-18px_rgba(0,0,0,0.8)];
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-deep px-4 py-3 text-sm text-snow placeholder:text-mut/60 outline-none transition focus:border-brand/60 focus:ring-2 focus:ring-brand/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-mut;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-3 py-1 text-xs font-medium text-mut;
+  }
+  .text-gradient {
+    background-image: linear-gradient(100deg, #fbbf24, #f97316 45%, #f43f5e 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-cool {
+    background-image: linear-gradient(100deg, #22d3ee, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .glow-amber {
+    box-shadow: 0 0 80px -20px rgba(249, 115, 22, 0.45);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.anim {
+  animation: fadeUp 0.5s ease both;
+}
+.anim-1 {
+  animation: fadeUp 0.5s 0.08s ease both;
+}
+.anim-2 {
+  animation: fadeUp 0.5s 0.16s ease both;
+}
+.anim-3 {
+  animation: fadeUp 0.5s 0.24s ease both;
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+.typing-dot {
+  animation: pulseDot 1s ease-in-out infinite;
+}
+
+/* Rendu markdown (leçons, réponses IA, studio) */
+.prose-af {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: #c6cfdd;
+  overflow-wrap: anywhere;
+}
+.prose-af h1,
+.prose-af h2,
+.prose-af h3,
+.prose-af h4,
+.prose-af h5 {
+  font-family: var(--font-display);
+  color: var(--color-snow);
+  font-weight: 700;
+  margin: 1.1em 0 0.45em;
+  line-height: 1.3;
+}
+.prose-af h1:first-child,
+.prose-af h2:first-child {
+  margin-top: 0;
+}
+.prose-af h2 {
+  font-size: 1.2rem;
+}
+.prose-af h3 {
+  font-size: 1.02rem;
+}
+.prose-af h4,
+.prose-af h5 {
+  font-size: 0.95rem;
+}
+.prose-af p {
+  margin: 0.5em 0;
+}
+.prose-af ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+  margin: 0.5em 0;
+}
+.prose-af ol {
+  list-style: decimal;
+  padding-left: 1.3rem;
+  margin: 0.5em 0;
+}
+.prose-af li {
+  margin: 0.25em 0;
+}
+.prose-af strong {
+  color: var(--color-snow);
+  font-weight: 650;
+}
+.prose-af em {
+  color: #a9b4c8;
+}
+.prose-af blockquote {
+  border-left: 3px solid var(--color-brand);
+  padding: 0.35rem 0.9rem;
+  margin: 0.7em 0;
+  background: rgba(245, 158, 11, 0.06);
+  border-radius: 0 0.6rem 0.6rem 0;
+  color: #d5dce8;
+}
+.prose-af code {
+  background: rgba(148, 163, 184, 0.15);
+  padding: 0.1em 0.35em;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+}
+.prose-af hr {
+  border-color: var(--color-line);
+  margin: 1em 0;
+}
+.prose-af li.task-item {
+  list-style: none;
+  margin-left: -1rem;
+}
+.prose-af .table-wrap {
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.prose-af table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.prose-af th,
+.prose-af td {
+  border: 1px solid var(--color-line);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+.prose-af th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-snow);
+  font-weight: 700;
+}
